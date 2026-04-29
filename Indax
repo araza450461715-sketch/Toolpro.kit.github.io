@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="All-in-one free online tools: Image Editor, Video Editor, Text to Speech, Video Downloader, and more. Creative tools at your fingertips.">
+    <meta name="keywords" content="image editing, video editing, text to speech, video downloader, online tools, free creative tools, background remover">
+    <meta name="author" content="ToolVerse">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.toolverse.com/">
+    <title>ToolVerse | Image, Video, TTS & Video Downloader Tools</title>
+    <!-- Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(145deg, #fef9f0 0%, #f3f4f6 100%);
+            color: #111827;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e5e7eb;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f97316;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header / Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #ffe4c4;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 32px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(125deg, #f97316, #dc2626, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+        .logo i {
+            background: none;
+            -webkit-background-clip: unset;
+            color: #f97316;
+            font-size: 1.8rem;
+            margin-right: 4px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: #f97316;
+        }
+        .btn-gradient {
+            background: linear-gradient(95deg, #f97316, #ea580c);
+            border: none;
+            padding: 8px 22px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: #f97316;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 64px 0 48px;
+            background: radial-gradient(circle at 10% 30%, rgba(249,115,22,0.08), transparent);
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #111827, #f97316, #dc2626);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #4b5563;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .search-wrapper {
+            max-width: 580px;
+            margin: 36px auto 0;
+            background: white;
+            border-radius: 60px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            padding: 4px 4px 4px 20px;
+            border: 1px solid #fed7aa;
+        }
+        .search-wrapper i {
+            color: #f97316;
+            font-size: 1.2rem;
+        }
+        .search-wrapper input {
+            flex: 1;
+            padding: 14px 12px;
+            border: none;
+            font-size: 1rem;
+            outline: none;
+            background: transparent;
+            font-family: inherit;
+        }
+        .search-wrapper button {
+            background: #f97316;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .search-wrapper button:hover {
+            background: #ea580c;
+            transform: scale(0.97);
+        }
+
+        /* Category Pills */
+        .category-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 48px 0 32px;
+        }
+        .pill {
+            background: white;
+            border: 1px solid #fed7aa;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            color: #451a03;
+            font-size: 0.9rem;
+        }
+        .pill i {
+            margin-right: 6px;
+        }
+        .pill.active {
+            background: #f97316;
+            border-color: #f97316;
+            color: white;
+            box-shadow: 0 8px 16px -8px #f97316b3;
+        }
+        .pill:hover:not(.active) {
+            background: #fff3e6;
+            transform: translateY(-2px);
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 28px;
+            margin: 30px 0 70px;
+        }
+        .tool-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid #ffedd5;
+            cursor: pointer;
+            position: relative;
+        }
+        .tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(249,115,22,0.2);
+            border-color: #f97316;
+        }
+        .icon-badge {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(145deg, #fff7ed, #ffedd5);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #f97316;
+            margin-bottom: 20px;
+        }
+        .tool-card h3 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .tool-card p {
+            color: #6b7280;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            margin-bottom: 18px;
+        }
+        .tool-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+        .tool-tag {
+            background: #fff3e6;
+            color: #f97316;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 50px;
+        }
+        .tool-link {
+            color: #f97316;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        /* Stats banner */
+        .stats-banner {
+            background: linear-gradient(115deg, #1e1b2e, #2d2a44);
+            border-radius: 2rem;
+            padding: 48px 32px;
+            margin: 40px 0;
+            text-align: center;
+            color: white;
+        }
+        .stats-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 48px;
+        }
+        .stat-number {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f97316, #ffb347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        /* Footer */
+        footer {
+            background: #0f0e17;
+            color: #a5a5b5;
+            border-radius: 2rem 2rem 0 0;
+            padding: 56px 0 28px;
+            margin-top: 40px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px;
+        }
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 18px;
+        }
+        .footer-col a {
+            display: block;
+            color: #a5a5b5;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #23212f;
+            margin-top: 40px;
+            font-size: 0.8rem;
+        }
+        @media (max-width: 780px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 0 18px;
+            }
+        }
+        .toast-message {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #1f2937;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 500;
+            z-index: 200;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 0.85rem;
+        }
+        .toast-message.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="nav-container">
+        <div class="logo"><i class="fas fa-tools"></i> Tool<span style="color:#111827;">Verse</span></div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Image Tools</a>
+            <a href="#">Video Tools</a>
+            <a href="#">TTS & Audio</a>
+            <a href="#">Video Downloader</a>
+            <span class="btn-gradient">Sign In</span>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+    </div>
+</div>
+
+<main>
+    <div class="hero">
+        <div class="container">
+            <h1>Edit, Create, Download <br> <span style="background: linear-gradient(125deg,#f97316,#dc2626); -webkit-background-clip:text; background-clip:text; color:transparent;">All-in-One Creative Suite</span></h1>
+            <p>Powerful image editing, video editing, text-to-speech, video downloader & more.  100% free, always.</p>
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchTools" placeholder="Search 35+ tools... background remover, video downloader, tts...">
+                <button id="searchBtn">Find Tool</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="category-row" id="categoryFilters">
+            <button class="pill active" data-cat="all"><i class="fas fa-star"></i> All Tools</button>
+            <button class="pill" data-cat="image"><i class="fas fa-image"></i> Image Editing</button>
+            <button class="pill" data-cat="video"><i class="fas fa-video"></i> Video Editing</button>
+            <button class="pill" data-cat="tts"><i class="fas fa-microphone-alt"></i> Text to Speech</button>
+            <button class="pill" data-cat="downloader"><i class="fas fa-download"></i> Video Downloader</button>
+            <button class="pill" data-cat="audio"><i class="fas fa-headphones"></i> Audio Tools</button>
+        </div>
+
+        <div id="toolsContainer" class="tools-grid"></div>
+
+        <div class="stats-banner">
+            <div class="stats-flex">
+                <div><div class="stat-number">500k+</div><div>Active Creators</div></div>
+                <div><div class="stat-number">2M+</div><div>Videos Processed</div></div>
+                <div><div class="stat-number">4.9⭐</div><div>User Rating</div></div>
+                <div><div class="stat-number">24/7</div><div>Free Access</div></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>ToolVerse</h4><a href="#">About</a><a href="#">Contact</a><a href="#">Careers</a></div>
+            <div class="footer-col"><h4>Popular Tools</h4><a href="#">Video Downloader HD</a><a href="#">Background Remover</a><a href="#">Text to Speech Studio</a></div>
+            <div class="footer-col"><h4>Resources</h4><a href="#">Blog</a><a href="#">API</a><a href="#">Help Center</a></div>
+            <div class="footer-col"><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a></div>
+        </div>
+        <div class="copyright">© 2025 ToolVerse — Empowering creators with cutting-edge tools. All rights reserved.</div>
+    </div>
+</footer>
+<div id="toastMsg" class="toast-message">✨ Tool demo coming soon — stay tuned!</div>
+
+<script>
+    // Massive tools library with Image, Video, TTS, Video Downloader & Audio
+    const toolsList = [
+        // Image Editing Tools
+        { id: 1, name: "AI Background Remover", category: "image", icon: "fas fa-magic", description: "Remove backgrounds instantly with deep learning. Perfect for eCommerce.", tag: "AI" },
+        { id: 2, name: "Smart Image Resizer", category: "image", icon: "fas fa-expand", description: "Resize images for Instagram, YouTube, Twitter without quality loss.", tag: "Popular" },
+        { id: 3, name: "Photo Filter Studio", category: "image", icon: "fas fa-palette", description: "Cinematic, vintage, neon filters — one-click transformations.", tag: "Creative" },
+        { id: 4, name: "JPG to PNG Converter", category: "image", icon: "fas fa-file-image", description: "Convert any image to high-quality PNG with transparency.", tag: "Free" },
+        { id: 5, name: "Image Compressor", category: "image", icon: "fas fa-compress-alt", description: "Reduce file size up to 80% while preserving quality.", tag: "Fast" },
+        { id: 6, name: "Color Palette Extractor", category: "image", icon: "fas fa-eye-dropper", description: "Extract harmonious palettes from any photo.", tag: "Design" },
+        // Video Editing Tools
+        { id: 7, name: "Video Trimmer & Cutter", category: "video", icon: "fas fa-cut", description: "Cut video clips with frame accuracy. Export MP4/MOV.", tag: "Essential" },
+        { id: 8, name: "Video to GIF Maker", category: "video", icon: "fas fa-file-gif", description: "Turn any video clip into animated GIF for memes & highlights.", tag: "Trending" },
+        { id: 9, name: "Add Subtitles to Video", category: "video", icon: "fas fa-closed-captioning", description: "Auto caption or upload SRT, burn subtitles directly.", tag: "AI" },
+        { id: 10, name: "Video Compressor HD", category: "video", icon: "fas fa-compress", description: "Compress large videos for social media without quality drop.", tag: "Pro" },
+        { id: 11, name: "Merge Videos", category: "video", icon: "fas fa-object-group", description: "Combine multiple clips into one seamless video.", tag: "Editor’s Pick" },
+        { id: 12, name: "Video Speed Changer", category: "video", icon: "fas fa-tachometer-alt", description: "Slow motion or fast-forward effects. Easy adjustments.", tag: "Effects" },
+        // Text to Speech Tools (TTS)
+        { id: 13, name: "Neural Text to Speech", category: "tts", icon: "fas fa-microphone-alt", description: "Lifelike AI voices in 40+ languages, adjust pitch & speed.", tag: "HD Audio" },
+        { id: 14, name: "SSML Speech Editor", category: "tts", icon: "fas fa-code", description: "Advanced SSML tags to control emphasis, pauses, pronunciations.", tag: "Developer" },
+        { id: 15, name: "Audio to Text Transcriber", category: "tts", icon: "fas fa-headset", description: "Transcribe meetings, podcasts, videos to text with high accuracy.", tag: "AI" },
+        { id: 16, name: "Voice Cloning Studio", category: "tts", icon: "fas fa-robot", description: "Clone voices from samples (beta) — unique personalization.", tag: "Experimental" },
+        { id: 17, name: "Podcast Narrator", category: "tts", icon: "fas fa-podcast", description: "Generate full podcast episodes with expressive AI voices.", tag: "New" },
+        // Video Downloader Tools (star)
+        { id: 18, name: "Universal Video Downloader", category: "downloader", icon: "fas fa-download", description: "Download videos from YouTube, Vimeo, Twitter, Facebook & 1000+ sites.", tag: "#1 Popular" },
+        { id: 19, name: "4K Video Downloader", category: "downloader", icon: "fas fa-film", description: "Get 4K, 8K ultra HD videos with subtitles & playlists.", tag: "Premium" },
+        { id: 20, name: "YouTube Shorts Saver", category: "downloader", icon: "fab fa-youtube", description: "Save YT Shorts, Instagram Reels in MP4 format.", tag: "Trending" },
+        { id: 21, name: "Audio Extractor (MP3)", category: "downloader", icon: "fas fa-music", description: "Extract audio tracks from downloaded videos, save as MP3.", tag: "Converter" },
+        { id: 22, name: "Batch Video Downloader", category: "downloader", icon: "fas fa-layer-group", description: "Download multiple videos at once with queue manager.", tag: "Pro" },
+        // Audio Tools
+        { id: 23, name: "Audio Cutter & Ringtone", category: "audio", icon: "fas fa-scissors", description: "Trim audio clips, create ringtones, cut MP3/WAV.", tag: "Free" },
+        { id: 24, name: "MP3 Converter", category: "audio", icon: "fas fa-file-audio", description: "Convert any audio to MP3, M4A, FLAC, OGG.", tag: "Universal" },
+        { id: 25, name: "Noise Remover", category: "audio", icon: "fas fa-volume-down", description: "Remove background hiss, fan noise, echo from recordings.", tag: "AI Clean" },
+        { id: 26, name: "Voice Changer Studio", category: "audio", icon: "fas fa-laugh-squint", description: "Fun voice effects: robot, chipmunk, deep voice.", tag: "Fun" },
+        { id: 27, name: "Audio Merger", category: "audio", icon: "fas fa-code-branch", description: "Combine multiple audio tracks into one seamless file.", tag: "Creative" },
+        { id: 28, name: "Text to Speech + Download", category: "tts", icon: "fas fa-download", description: "Generate speech and download as MP3 instantly.", tag: "Bestseller" }
+    ];
+
+    const container = document.getElementById("toolsContainer");
+    const filterBtns = document.querySelectorAll(".pill");
+    const searchInput = document.getElementById("searchTools");
+    const searchBtn = document.getElementById("searchBtn");
+    let activeCategory = "all";
+    let searchKeyword = "";
+
+    function renderGrid() {
+        let filtered = [...toolsList];
+        if (activeCategory !== "all") {
+            filtered = filtered.filter(tool => tool.category === activeCategory);
+        }
+        if (searchKeyword.trim() !== "") {
+            const kw = searchKeyword.toLowerCase();
+            filtered = filtered.filter(tool => 
+                tool.name.toLowerCase().includes(kw) || 
+                tool.description.toLowerCase().includes(kw) ||
+                tool.tag.toLowerCase().includes(kw)
+            );
+        }
+        if (filtered.length === 0) {
+            container.innerHTML = `<div style="grid-column:1/-1; text-align:center; background:#fff7f0; border-radius:2rem; padding:60px;">
+                <i class="fas fa-search" style="font-size:3rem; color:#f97316;"></i><h3 style="margin-top:1rem">No tools found</h3><p>Try another category or search term.</p></div>`;
+            return;
+        }
+        container.innerHTML = filtered.map(tool => `
+            <div class="tool-card" data-tool-name="${tool.name}">
+                <div class="icon-badge"><i class="${tool.icon}"></i></div>
+                <h3>${tool.name}</h3>
+                <p>${tool.description}</p>
+                <div class="tool-meta">
+                    <span class="tool-tag">${tool.tag}</span>
+                    <span class="tool-link">Try Now →</span>
+                </div>
+            </div>
+        `).join("");
+        // attach click events
+        document.querySelectorAll('.tool-card').forEach(card => {
+            const toolName = card.getAttribute('data-tool-name') || "this tool";
+            const linkSpan = card.querySelector('.tool-link');
+            card.addEventListener('click', (e) => {
+                if (e.target === linkSpan || linkSpan?.contains(e.target)) e.stopPropagation();
+                showToolMessage(toolName);
+            });
+            if (linkSpan) {
+                linkSpan.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    showToolMessage(toolName);
+                });
+            }
+        });
+    }
+
+    function showToolMessage(toolName) {
+        const toast = document.getElementById("toastMsg");
+        toast.textContent = `✨ "${toolName}" — Full interactive demo launching soon! Explore more amazing tools. ✨`;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    // Filter logic
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const cat = btn.getAttribute("data-cat");
+            activeCategory = cat;
+            filterBtns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderGrid();
+        });
+    });
+
+    function handleSearch() {
+        searchKeyword = searchInput.value.trim();
+        renderGrid();
+    }
+    searchBtn.addEventListener("click", handleSearch);
+    searchInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") handleSearch();
+    });
+
+    // Mobile menu toggle (simple)
+    const mobileBtn = document.getElementById("mobileMenuBtn");
+    const navLinksDiv = document.querySelector(".nav-links");
+    if (mobileBtn) {
+        mobileBtn.addEventListener("click", () => {
+            if (navLinksDiv.style.display === "flex") {
+                navLinksDiv.style.display = "";
+            } else {
+                navLinksDiv.style.display = "flex";
+                navLinksDiv.style.flexDirection = "column";
+                navLinksDiv.style.position = "absolute";
+                navLinksDiv.style.top = "70px";
+                navLinksDiv.style.left = "0";
+                navLinksDiv.style.width = "100%";
+                navLinksDiv.style.backgroundColor = "white";
+                navLinksDiv.style.padding = "28px";
+                navLinksDiv.style.gap = "18px";
+                navLinksDiv.style.boxShadow = "0 15px 30px rgba(0,0,0,0.1)";
+                navLinksDiv.style.borderRadius = "0 0 28px 28px";
+                navLinksDiv.style.zIndex = 99;
+            }
+        });
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 780) {
+                navLinksDiv.style.display = "";
+                navLinksDiv.style.position = "";
+                navLinksDiv.style.backgroundColor = "";
+            }
+        });
+    }
+    // initial render
+    renderGrid();
+
+    // subtle animation on hero icons
+    const heroIcon = document.querySelector('.hero h1');
+    if(heroIcon) console.log("homepage ready");
+</script>
+</body>
+</html>
